@@ -1,30 +1,102 @@
-# Kyy Store
+# Kyy Store — Website E-Commerce Elektronik
 
-Website e-commerce jual beli dan tukar tambah barang elektronik baru maupun second berkualitas yang dibangun menggunakan **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **shadcn/ui**, dan **lucide-react**.
+Kyy Store adalah aplikasi web e-commerce untuk jual beli dan tukar tambah perangkat elektronik (laptop, smartphone, audio, monitor, serta aksesoris & komponen). Aplikasi ini menampilkan katalog produk baru/second, detail produk, keranjang belanja, simulasi checkout, dan formulir pengajuan jual/tukar tambah.
+
+Project ini dikembangkan menggunakan **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **shadcn/ui**, dan **lucide-react** sebagai luaran tugas/praktikum Pemrograman Web.
+
+## Live Deployment (Vercel)
+
+- **Production URL**: https://website-elektronik.vercel.app
+- **Repository GitHub**: https://github.com/MochRaskyy16/website_Elektronik
 
 ## Fitur Utama
 
-- **Navbar Sticky & Pencarian**: Pencarian produk berdasarkan nama, merek, atau kategori serta indikator keranjang belanja real-time.
-- **Beranda (`/`)**: Sorotan produk unggulan, navigasi kategori cepat (Laptop, Smartphone, Audio, Monitor, Aksesoris & Komponen), dan ajakan tukar tambah.
-- **Katalog Produk (`/products`)**: Filter interaktif berdasarkan kategori, kondisi barang (`Semua`, `Baru`, `Second`), kata kunci pencarian, serta pengurutan harga (`Terbaru`, `Termurah`, `Termahal`).
-- **Detail Produk (`/products/[slug]`)**: Info stok, status garansi, pemilih varian, tabel spesifikasi teknis, serta tombol **Tambah ke Keranjang** dan **Beli Langsung**.
-- **Keranjang Belanja (`Sheet` Drawer)**: State dikelola dengan React Context dan tersimpan di `localStorage`, mendukung perubahan kuantitas (`+/-`), hapus item, dan kalkulasi subtotal otomatis dalam Rupiah.
-- **Checkout (`/checkout`)**: Form data pembeli, alamat pengiriman, kurir, dan metode pembayaran dengan validasi input, ringkasan pesanan otomatis, serta modal & halaman konfirmasi nomor invoice.
-- **Jual / Tukar Tambah (`/sell`)**: Form pengajuan jual putus atau tukar tambah perangkat elektronik dengan notifikasi toast (`Sonner`) dan daftar pengajuan di sisi klien.
+- **Beranda (`/`)**: Hero section, kategori produk, produk unggulan, dan CTA jual/tukar tambah.
+- **Katalog Produk (`/products`)**: Pencarian produk (nama/merek/kategori), filter kategori, filter kondisi (`Baru`/`Second`), sortir harga (`Terbaru`, `Termurah`, `Termahal`), dan reset filter.
+- **Detail Produk (`/products/[slug]`)**: Informasi harga, stok, garansi, varian (dengan penyesuaian harga), spesifikasi teknis, tombol tambah ke keranjang, dan beli langsung.
+- **Keranjang Belanja (Drawer)**: State keranjang dikelola dengan React Context + `localStorage`, mendukung tambah item, ubah kuantitas, hapus item, subtotal otomatis, dan persist setelah reload.
+- **Checkout (`/checkout`)**: Form data pembeli & alamat, pilihan kurir/pembayaran, validasi input (positif/negatif), ringkasan pesanan, pembuatan nomor invoice, dan halaman konfirmasi pesanan.
+- **Jual / Tukar Tambah (`/sell`)**: Form pengajuan jual putus atau tukar tambah dengan validasi input, toast notifikasi, daftar pengajuan lokal (`localStorage`), dan aksi hapus pengajuan.
+- **Halaman 404 (`not-found`)**: Tampilan informatif untuk rute/produk yang tidak ditemukan.
+- **Responsif**: Tampilan menyesuaikan desktop dan mobile (navbar mobile/menu).
 
-## Menjalankan Secara Lokal
+## Teknologi yang Digunakan (Tech Stack)
 
-```bash
-npm install
-npm run dev
+- **Framework**: Next.js 16 (App Router), React 19, TypeScript
+- **Styling**: Tailwind CSS v4
+- **UI Components**: shadcn/ui (Radix UI), lucide-react
+- **State & Storage**: React Context, `localStorage` (keranjang & pengajuan jual/tukar tambah)
+- **Notifikasi**: Sonner
+- **Quality Check**: ESLint, TypeScript type-check
+- **Deployment**: Vercel
+
+## Struktur Halaman
+
+```text
+src/app/
+  page.tsx                 # Beranda
+  products/page.tsx        # Katalog produk
+  products/[slug]/page.tsx # Detail produk
+  checkout/page.tsx        # Checkout
+  sell/page.tsx            # Jual / Tukar Tambah
+  not-found.tsx            # 404
 ```
 
-Buka `http://localhost:3000` di browser Anda.
+## Panduan Instalasi Lokal (Step-by-Step)
 
-## Verifikasi Build
+### Prasyarat
+
+- **Node.js** versi 20+ (disarankan sesuai environment Next.js terbaru)
+- **npm** (tersedia bersama Node.js)
+- Koneksi internet untuk instalasi dependency
+
+### Langkah Menjalankan
+
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/MochRaskyy16/website_Elektronik.git
+   ```
+
+2. **Masuk ke folder project**
+   ```bash
+   cd website_Elektronik
+   ```
+
+3. **Install dependency**
+   ```bash
+   npm install
+   ```
+
+4. **Jalankan development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Buka aplikasi di browser**
+   ```text
+   http://localhost:3000
+   ```
+
+## Verifikasi Build / Quality Check
+
+Jalankan perintah berikut untuk memastikan aplikasi lolos pengecekan:
 
 ```bash
 npm run lint
 npx tsc --noEmit
 npm run build
 ```
+
+## Dokumentasi Pengujian & User Manual
+
+- **Laporan Black-Box Testing**: [`TESTING.md`](./TESTING.md)
+- **User Manual**: [`docs/USER_MANUAL.md`](./docs/USER_MANUAL.md)
+- **Screenshot bukti pengujian**: folder [`docs/screenshots/`](./docs/screenshots/)
+
+## Catatan / Batasan Sistem
+
+- Aplikasi ini merupakan simulasi e-commerce front-end (tanpa backend/database server-side).
+- Data katalog produk bersifat statis (didefinisikan di `src/data/products.ts`).
+- Data keranjang dan pengajuan jual/tukar tambah disimpan di `localStorage` browser (perangkat/browser yang sama).
+- Proses checkout menghasilkan nomor invoice simulasi dan tidak terhubung ke payment gateway nyata.
+- Belum ada fitur autentikasi akun pengguna, upload foto unit jual/tukar tambah, dan dashboard admin.
